@@ -199,10 +199,12 @@ body.video .stage{margin-top:180px}
  .widgets{gap:12px;margin:0 0 14px}
  .app.hero .tip{left:auto;right:-6px;transform:none;animation:bob2 1.4s ease-in-out infinite}
  .app.hero .tip::after{left:auto;right:26px}
- #demo{object-fit:contain}
+ #demo{object-fit:cover}
 }
 @media (max-width:540px) and (max-height:720px){.widgets{display:none}.home{padding-top:calc(env(safe-area-inset-top,0px) + 48px)}}
 @keyframes bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+body.flat .screen,body.flat .appwin.open{border-radius:0!important}
 </style>
 </head>
 <body>
@@ -275,7 +277,7 @@ body.video .stage{margin-top:180px}
 <div class="hint">Toque no focusGym para ver a apresentação</div>
 
 <script>
-const Q=new URLSearchParams(location.search);const APP_URL = Q.get('app')||'https://focusgym.pages.dev/';const VIDEO=Q.has('video');if(VIDEO)document.body.classList.add('video');
+const Q=new URLSearchParams(location.search);const APP_URL = Q.get('app')||'https://focusgym.pages.dev/';const VIDEO=Q.has('video');if(VIDEO)document.body.classList.add('video');if(Q.has('flat'))document.body.classList.add('flat');
 const FG = '<svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#0c0e12"/><g transform="translate(212 212) scale(6)"><g transform="translate(50 36) scale(.75) translate(-50 -50)" fill="#a3e635"><rect x="20" y="45.5" width="60" height="9" rx="2"/><rect x="25" y="27" width="11" height="46" rx="4"/><rect x="64" y="27" width="11" height="46" rx="4"/><rect x="13" y="36" width="9" height="28" rx="3.5"/><rect x="78" y="36" width="9" height="28" rx="3.5"/></g><g transform="translate(0 112) scale(1 -1) translate(50 36) scale(.75) translate(-50 -50)" opacity=".3" fill="#a3e635"><rect x="20" y="45.5" width="60" height="9" rx="2"/><rect x="25" y="27" width="11" height="46" rx="4"/><rect x="64" y="27" width="11" height="46" rx="4"/><rect x="13" y="36" width="9" height="28" rx="3.5"/><rect x="78" y="36" width="9" height="28" rx="3.5"/></g><rect x="10" y="54.5" width="80" height="3" rx="1.5" fill="#a3e635" opacity=".7"/></g></svg>';
 const g = (p, s='#fff', w=2) => `<svg viewBox="0 0 24 24" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 /* ====== SEUS CONTATOS — preencha aqui (deixe '' para esconder) ====== */
