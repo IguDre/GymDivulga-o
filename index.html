@@ -205,6 +205,18 @@ body.video .stage{margin-top:180px}
 @keyframes bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 
 body.flat .screen,body.flat .appwin.open{border-radius:0!important}
+
+/* só três apps: focusGym no centro, Telefone e WhatsApp no dock */
+.grid{display:flex;justify-content:center;padding-top:96px}
+.grid .app.hero{width:140px;gap:12px}
+.grid .app.hero .ic,.grid .app.hero .ic svg{width:132px;height:132px}
+.grid .app.hero .ic{border-radius:31px}
+.grid .app.hero .lbl{font-size:17px}
+.grid .app.hero::before{width:140px;height:140px;margin-left:-70px;border-radius:35px}
+.grid .app.hero .tip{left:50%;right:auto;bottom:calc(100% + 18px);font-size:14px;padding:8px 14px;transform:translateX(-50%);animation:bob 1.4s ease-in-out infinite}
+.grid .app.hero .tip::after{left:50%;right:auto}
+.dock{justify-content:center;gap:56px}
+@media (max-width:540px){.grid{padding-top:12vh}}
 </style>
 </head>
 <body>
@@ -283,11 +295,11 @@ const g = (p, s='#fff', w=2) => `<svg viewBox="0 0 24 24" fill="none" stroke="${
 /* ====== SEUS CONTATOS — preencha aqui (deixe '' para esconder) ====== */
 const CONTACTS = {
   whatsapp:  '5524999492357',
-  telefone:  '',
+  telefone:  '+5524999492357',
   email:     '',   // ex: 'voce@exemplo.com'
   linkedin:  '',   // ex: 'https://www.linkedin.com/in/seu-perfil'
   instagram: '',   // ex: 'https://instagram.com/seu_usuario'
-  github:    'https://github.com/IguDre',
+  github:    '',
 };
 const LINKS = {
   whatsapp: v=>'https://wa.me/'+v.replace(/\D/g,''),
@@ -303,31 +315,7 @@ const apps = [
  ['Instagram','linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5)',g('<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17" cy="7" r=".6" fill="#fff"/>'),'instagram'],
  ['GitHub','#24292f',`<svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.7-.2.7-.5v-1.7c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.1-.2-4.4-1.1-4.4-4.7 0-1 .4-1.9 1-2.6-.1-.2-.4-1.2.1-2.5 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.3.1 2.5.6.7 1 1.6 1 2.6 0 3.7-2.3 4.5-4.4 4.7.3.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.5 9.5 0 0 0 12 2.5z" fill="#fff"/></svg>`,'github'],
 ].map(([n,bg,svg,key])=>[n,bg,svg,'',0,key]).filter(a=>CONTACTS[a[5]]||!Object.values(CONTACTS).some(Boolean));
-const homeApps = [
- ['FaceTime','linear-gradient(#5ef07a,#1fbf43)',g('<rect x="3" y="7" width="12" height="10" rx="2" fill="#fff"/><path d="m15 11 6-3v8l-6-3z" fill="#fff"/>')],
- ['Calendário','#fff',null,'cal'],
- ['Fotos','#fff',`<svg viewBox="0 0 24 24">${['#ff9500','#ffcc00','#34c759','#5ac8fa','#007aff','#af52de','#ff2d55','#ff3b30'].map((c,i)=>`<ellipse cx="12" cy="6.5" rx="3" ry="5" fill="${c}" opacity=".85" transform="rotate(${i*45} 12 12)"/>`).join('')}</svg>`],
- ['Câmera','linear-gradient(#e5e5ea,#a1a1a8)',g('<rect x="3" y="7" width="18" height="12" rx="3" fill="#333" stroke="none"/><circle cx="12" cy="13" r="3.5" stroke="#ddd"/><rect x="8" y="5" width="8" height="3" rx="1" fill="#333" stroke="none"/>')],
- ['Mail','linear-gradient(#5ac8fa,#0a7aff)',g('<rect x="3" y="6" width="18" height="12" rx="2" fill="#fff" stroke="none"/><path d="m3.5 7 8.5 6 8.5-6" stroke="#2f8cff"/>')],
- ['Relógio','#000',`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M12 12V6M12 12l4 2" stroke="#000" stroke-width="1.6" stroke-linecap="round"/><path d="M12 12 8 17" stroke="#ff9500" stroke-width="1"/></svg>`],
- ['Mapas','linear-gradient(135deg,#9be37b,#f7f3e3 55%,#7cc4ff)',g('<path d="M4 18 18 5" stroke="#f5b400" stroke-width="3"/><circle cx="15" cy="9" r="3" fill="#ff3b30" stroke="#fff"/>')],
- ['focusGym','fg'],
- ['Notas','linear-gradient(#ffe066 22%,#fff 22%)',g('<path d="M5 11h14M5 15h14M5 19h10" stroke="#c8c8cc" stroke-width="1.4"/>')],
- ['Lembretes','#fff',g('<circle cx="6" cy="7" r="2" fill="#007aff" stroke="none"/><circle cx="6" cy="12" r="2" fill="#ff3b30" stroke="none"/><circle cx="6" cy="17" r="2" fill="#ff9500" stroke="none"/><path d="M10 7h9M10 12h9M10 17h9" stroke="#d1d1d6" stroke-width="1.4"/>')],
- ['Saúde','#fff',`<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#ff2d55"/></svg>`],
- ['Carteira','#000',`<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="5" rx="1.5" fill="#34c759"/><rect x="3" y="8" width="18" height="5" rx="1.5" fill="#ffcc00"/><rect x="3" y="11" width="18" height="5" rx="1.5" fill="#ff9500"/><rect x="3" y="13" width="18" height="7" rx="2" fill="#2c2c2e"/></svg>`],
- ['Podcasts','linear-gradient(#d56cff,#8a2be2)',g('<circle cx="12" cy="10" r="2.5" fill="#fff"/><path d="M7.5 15a6.5 6.5 0 1 1 9 0M12 13v7"/>')],
- ['Loja','linear-gradient(#1ec8ff,#0a6cff)',g('<path d="M8 17 15 5M16 17 9 5M6 13h12"/>')],
- ['Arquivos','#fff',`<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#1e90ff"/></svg>`],
- ['Ajustes','linear-gradient(#aeaeb2,#6e6e73)',`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="#3a3a3c" stroke-width="3" stroke-dasharray="2 2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#3a3a3c" stroke-width="2"/></svg>`],
-];
-const homeDock = [
- ['Telefone','linear-gradient(#5ef07a,#1fbf43)',`<svg viewBox="0 0 24 24"><path d="M6.6 3.5 9 3l1.6 4-2 1.4a11 11 0 0 0 7 7l1.4-2 4 1.6-.5 2.4a2 2 0 0 1-2 1.6A16 16 0 0 1 3 5.5a2 2 0 0 1 1.6-2z" fill="#fff"/></svg>`],
- ['Navegador','#fff',`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1a8cff"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="#fff"/><path d="m15.5 8.5-5 2 3 3z" fill="#ff3b30"/></svg>`],
- ['Mensagens','linear-gradient(#5ef07a,#1fbf43)',`<svg viewBox="0 0 24 24"><path d="M12 4c5 0 9 3.1 9 7s-4 7-9 7c-1 0-2-.1-2.8-.4L5 19.5l1.2-3.4C4.2 14.8 3 13 3 11c0-3.9 4-7 9-7z" fill="#fff"/></svg>`,'',3],
- ['Música','linear-gradient(#ff6b81,#ff2d55)',`<svg viewBox="0 0 24 24"><path d="M9 17V6l10-2v11" fill="none" stroke="#fff" stroke-width="2"/><circle cx="7" cy="17" r="2.5" fill="#fff"/><circle cx="17" cy="15" r="2.5" fill="#fff"/></svg>`],
-];
-const dock = [];
+
 const home=document.getElementById('home');
 const days=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 function calIcon(){const d=new Date();return `<div style="text-align:center;line-height:1;color:#000"><div style="font-size:10px;font-weight:600;color:#ff3b30">${days[d.getDay()].slice(0,3).toUpperCase()}</div><div style="font-size:32px;font-weight:300">${d.getDate()}</div></div>`}
@@ -339,8 +327,8 @@ function mk(a,inDock,target){
  (target||(inDock?document.getElementById('dock'):document.getElementById('grid'))).appendChild(el);
 }
 const C=Object.fromEntries(apps.map(a=>[a[5],a]));
-homeApps.map(a=>a[0]==='Podcasts'&&C.github?C.github:a).forEach(a=>mk(a));
-homeDock.map(a=>a[0]==='Telefone'?(C.whatsapp||null):a).filter(Boolean).forEach(a=>mk(a,true));
+mk(['focusGym','fg']);
+[C.telefone,C.whatsapp].filter(Boolean).forEach(a=>mk(a,true));
 function bounce(el){const i=el.querySelector('.ic');i.animate([{transform:'scale(1)'},{transform:'scale(.85)'},{transform:'scale(1)'}],{duration:260})}
 
 /* relógio + data */
@@ -387,7 +375,7 @@ window.goHome=()=>closeApp();
 </script>
 <script>
 function openContact(key,name){const v=CONTACTS[key];
- if(key==='whatsapp'&&v&&VIDEO){showCall();return}
+ if(v&&(key==='telefone'||VIDEO)){showCall();return}
  if(!v){const n=document.getElementById('note');n.textContent=name+': contato ainda não configurado';n.classList.add('on');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('on'),2200);return}
  const url=LINKS[key](v);if(/^(tel|mailto):/.test(url))location.href=url;else window.open(url,'_blank','noopener');}
 const pres=document.getElementById('pres'),pvid=document.getElementById('pvid');
@@ -397,7 +385,7 @@ document.getElementById('pclose').addEventListener('click',closePres);
 pres.addEventListener('click',e=>{if(e.target===pres)closePres()});
 document.getElementById('popen').addEventListener('click',()=>{closePres();setTimeout(openApp,250)});
 addEventListener('keydown',e=>{if(e.key==='Escape')closePres()});
-function showCall(){const d=CONTACTS.whatsapp.replace(/\D/g,'');document.getElementById('cnum').textContent='('+d.slice(2,4)+') '+d.slice(4,9)+'-'+d.slice(9);document.getElementById('cdial').style.display='none';document.querySelector('.clbl span').style.display='none';
+function showCall(){const d=CONTACTS.whatsapp.replace(/\D/g,'');document.getElementById('cnum').textContent='('+d.slice(2,4)+') '+d.slice(4,9)+'-'+d.slice(9);
  document.getElementById('cdial').href='tel:+'+d;document.getElementById('cwa').href='https://wa.me/'+d;document.getElementById('call').classList.add('on')}
 function hideCall(){document.getElementById('call').classList.remove('on')}
 document.getElementById('cclose').addEventListener('click',hideCall);
