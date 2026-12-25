@@ -217,6 +217,8 @@ body.flat .screen,body.flat .appwin.open{border-radius:0!important}
 .grid .app.hero .tip::after{left:50%;right:auto}
 .dock{justify-content:center;gap:56px}
 @media (max-width:540px){.grid{padding-top:12vh}}
+
+.appwin,.appwin iframe{background:#0c0e12}
 </style>
 </head>
 <body>
@@ -261,7 +263,7 @@ body.flat .screen,body.flat .appwin.open{border-radius:0!important}
 
    <div class="appwin" id="appwin">
      <div class="splash" id="splash"><svg viewBox="0 0 1024 1024"><g transform="translate(212 212) scale(6)"><g transform="translate(50 36) scale(.75) translate(-50 -50)" fill="#a3e635"><rect x="20" y="45.5" width="60" height="9" rx="2"/><rect x="25" y="27" width="11" height="46" rx="4"/><rect x="64" y="27" width="11" height="46" rx="4"/><rect x="13" y="36" width="9" height="28" rx="3.5"/><rect x="78" y="36" width="9" height="28" rx="3.5"/></g><g transform="translate(0 112) scale(1 -1) translate(50 36) scale(.75) translate(-50 -50)" opacity=".3" fill="#a3e635"><rect x="20" y="45.5" width="60" height="9" rx="2"/><rect x="25" y="27" width="11" height="46" rx="4"/><rect x="64" y="27" width="11" height="46" rx="4"/><rect x="13" y="36" width="9" height="28" rx="3.5"/><rect x="78" y="36" width="9" height="28" rx="3.5"/></g><rect x="10" y="54.5" width="80" height="3" rx="1.5" fill="#a3e635" opacity=".7"/></g></svg></div>
-     <video id="demo" muted playsinline preload="auto" src="focusgym-demo-tela.mp4"></video>
+     <video id="demo" muted playsinline preload="auto" src="focusgym-demo-tela.mp4?v=2"></video>
      <iframe id="frame" title="focusGym" allow="camera; microphone; clipboard-write"></iframe>
    </div>
    <div class="call" id="call">
@@ -395,6 +397,16 @@ function openDemo(){if(isOpen)return;isOpen=true;document.getElementById('toast'
  win.style.transition='none';placeAt();win.offsetHeight;win.style.transition='';
  splash.classList.remove('gone');screen.classList.add('demo','inapp');win.classList.add('open');home.classList.add('away');
  demo.currentTime=0;setTimeout(()=>{splash.classList.add('gone');demo.play().catch(()=>{})},650);}
-demo.addEventListener('ended',()=>{closeApp();setTimeout(showCall,700)});
+const PHONE=matchMedia('(max-width:540px)');
+/* acabou o vídeo: abre o app de verdade (no celular, a página inteira vira o app) */
+function openLive(){if(!isOpen||!screen.classList.contains('demo'))return;
+ if(PHONE.matches){location.href=APP_URL;return}
+ loadLive();screen.classList.remove('demo');}
+function loadLive(){if(!loaded){loaded=true;frame.src=APP_URL}}
+demo.addEventListener('ended',openLive);
+demo.addEventListener('error',openLive);
+/* adianta o carregamento do app nos últimos segundos do vídeo */
+demo.addEventListener('timeupdate',()=>{if(isOpen&&!PHONE.matches&&demo.duration-demo.currentTime<6)loadLive()});
+addEventListener('pageshow',e=>{if(e.persisted)closeApp()});
 const _close=closeApp;closeApp=function(){demo.pause();_close();setTimeout(()=>screen.classList.remove('demo'),500)};
 </script>

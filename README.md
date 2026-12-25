@@ -2,8 +2,8 @@
 
 Página de divulgação do **focusGym**: um iPhone na tela com o app instalado.
 
-- Toque no ícone do focusGym (em destaque) e o app abre dentro do iPhone, com um vídeo mostrando o uso real: treino do dia, check-in de peso, treino guiado, timer de descanso, estatísticas, dieta, assistente com IA e configurações.
-- No fim, o iPhone volta à tela inicial e mostra o contato pelo WhatsApp.
+- Toque no ícone do focusGym (em destaque) e o app abre dentro do iPhone, com um vídeo mostrando o uso real: plano da semana (força e corrida), Hyrox, assistente, dieta, estatísticas e treino guiado com timer.
+- Quando o vídeo acaba, o app de verdade (focusgym.pages.dev) abre direto.
 - Só três apps na tela: focusGym (centro), Telefone e WhatsApp (dock).
 
 ## Arquivos
