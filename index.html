@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>iPhone · FocusGym</title>
+<title>focusGym</title>
+<meta name="description" content="Treino, corrida e dieta num app só. Toque e veja o app funcionando.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://igudre.github.io/GymDivulga-o/">
+<meta property="og:title" content="focusGym">
+<meta property="og:description" content="Treino, corrida e dieta num app só. Toque e veja o app funcionando.">
+<meta property="og:image" content="https://igudre.github.io/GymDivulga-o/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--acc:#a3e635;--bg:#0c0e12;--ease:cubic-bezier(.32,.72,0,1)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -219,6 +228,19 @@ body.flat .screen,body.flat .appwin.open{border-radius:0!important}
 @media (max-width:540px){.grid{padding-top:12vh}}
 
 .appwin,.appwin iframe{background:#0c0e12}
+
+/* compartilhar */
+.share{position:absolute;left:50%;bottom:132px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:46px;padding:0 22px;border:0;border-radius:23px;background:rgba(70,74,82,.55);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#fff;font:600 15px/1 inherit;font-family:inherit;white-space:nowrap;cursor:pointer}
+.share:active{filter:brightness(.8)}
+.sheet{position:absolute;inset:0;z-index:46;display:flex;align-items:flex-end;padding:12px 12px 26px;background:rgba(0,0,0,.5);visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+.sheet.on{visibility:visible;opacity:1}
+.sbox{width:100%;padding:18px;border-radius:32px;background:#1c1f26;display:flex;flex-direction:column;gap:10px;text-align:center;transform:translateY(30px);transition:transform .35s var(--ease)}
+.sheet.on .sbox{transform:none}
+.sbox b{font-size:17px;padding:4px 0 6px}
+.sbox a,.sbox button{padding:15px;border:0;border-radius:16px;background:#2b2f38;color:#fff;font:600 16px/1.1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.sbox a{background:var(--acc);color:#0c0e12}
+#sclose{background:none;color:rgba(255,255,255,.7)}
+@media (max-width:540px){.share{bottom:calc(env(safe-area-inset-bottom,0px) + 122px)}.sheet{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}}
 </style>
 </head>
 <body>
@@ -257,7 +279,7 @@ body.flat .screen,body.flat .appwin.open{border-radius:0!important}
      </div>
 
      <div class="grid" id="grid"></div>
-     <div class="dots"><div class="search"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><circle cx="10" cy="10" r="7"/><path d="m21 21-6-6"/></svg>Buscar</div></div>
+     <button class="share" id="share" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>Compartilhar</button>
      <div class="dock" id="dock"></div>
    </div>
 
@@ -273,6 +295,14 @@ body.flat .screen,body.flat .appwin.open{border-radius:0!important}
      <div class="cbtns"><a id="cdial" class="cb g"><svg viewBox="0 0 24 24"><path d="M6.6 3.5 9 3l1.6 4-2 1.4a11 11 0 0 0 7 7l1.4-2 4 1.6-.5 2.4a2 2 0 0 1-2 1.6A16 16 0 0 1 3 5.5a2 2 0 0 1 1.6-2z" fill="#fff"/></svg></a><a id="cwa" class="cb w" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 4c5 0 9 3.1 9 7s-4 7-9 7c-1 0-2-.1-2.8-.4L5 19.5l1.2-3.4C4.2 14.8 3 13 3 11c0-3.9 4-7 9-7z" fill="#fff"/></svg></a></div>
      <div class="clbl"><span>Ligar</span><span>WhatsApp</span></div>
      <button class="cclose" id="cclose">Fechar</button>
+   </div>
+   <div class="sheet" id="sheet" role="dialog" aria-label="Compartilhar">
+     <div class="sbox">
+       <b>Compartilhar o focusGym</b>
+       <a id="swa" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+       <button id="scopy" type="button">Copiar link</button>
+       <button id="sclose" type="button">Cancelar</button>
+     </div>
    </div>
    <div class="homehit" id="homehit"></div>
    <div class="homebar" id="homebar"></div>
@@ -409,4 +439,21 @@ demo.addEventListener('error',openLive);
 demo.addEventListener('timeupdate',()=>{if(isOpen&&!PHONE.matches&&demo.duration-demo.currentTime<6)loadLive()});
 addEventListener('pageshow',e=>{if(e.persisted)closeApp()});
 const _close=closeApp;closeApp=function(){demo.pause();_close();setTimeout(()=>screen.classList.remove('demo'),500)};
+/* compartilhar: menu do aparelho; onde não existe, WhatsApp ou copiar link */
+const SHARE_URL=location.protocol==='https:'?location.origin+location.pathname:'https://igudre.github.io/GymDivulga-o/';
+const SHARE_TEXT='Olha o focusGym: treino, corrida e dieta num app só.';
+const sheet=document.getElementById('sheet');
+const closeSheet=()=>sheet.classList.remove('on');
+document.getElementById('swa').href='https://wa.me/?text='+encodeURIComponent(SHARE_TEXT+' '+SHARE_URL);
+document.getElementById('share').addEventListener('click',async()=>{
+ if(navigator.share){try{await navigator.share({title:'focusGym',text:SHARE_TEXT,url:SHARE_URL});return}catch(e){if(e.name==='AbortError')return}}
+ sheet.classList.add('on')});
+document.getElementById('swa').addEventListener('click',closeSheet);
+document.getElementById('sclose').addEventListener('click',closeSheet);
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+document.getElementById('scopy').addEventListener('click',async()=>{
+ let ok=true;try{await navigator.clipboard.writeText(SHARE_URL)}catch{ok=false}
+ closeSheet();if(!ok){prompt('Copie o link:',SHARE_URL);return}
+ const n=document.getElementById('note');n.textContent='Link copiado';n.classList.add('on');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('on'),2200)});
 </script>
